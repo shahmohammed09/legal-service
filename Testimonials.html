@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Legal Solutions | Client Testimonials</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --primary-dark: #1a252f;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --white: #fff;
+            --gray: #95a5a6;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(26, 37, 47, 0.9)), url('https://images.unsplash.com/photo-1556761175-5973dc015e48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .page-header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--light);
+        }
+
+        .testimonials-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .testimonials-intro p {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        .testimonial-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            position: relative;
+            margin: 30px 0;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .testimonial.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .testimonial::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(44, 62, 80, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .client {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .client-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            overflow: hidden;
+        }
+
+        .client-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .client-info h4 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .client-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .testimonial-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* Case Studies */
+        .case-studies {
+            background: var(--white);
+        }
+
+        .case-study {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        .case-study:nth-child(even) {
+            direction: rtl;
+        }
+
+        .case-study:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .case-study-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .case-study-content .category {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .case-study-content p {
+            margin-bottom: 20px;
+        }
+
+        .case-study-result {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .case-study-img {
+            height: 300px;
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-study-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .case-study:hover .case-study-img img {
+            transform: scale(1.05);
+        }
+
+        /* Video Testimonials */
+        .video-testimonials {
+            background: var(--light);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-thumbnail {
+            height: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--primary);
+        }
+
+        .video-content {
+            padding: 20px;
+        }
+
+        .video-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .video-content p {
+            color: var(--secondary);
+            margin-bottom: 0;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 12px 30px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 70px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .case-study {
+                grid-template-columns: 1fr;
+            }
+
+            .case-study:nth-child(even) {
+                direction: ltr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                margin-top: 20px;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                background: var(--white);
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-balance-scale"></i>Elite Legal
+            </a>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="testimonials.html" class="active">Testimonials</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="page-header-content">
+                <h1>Client Testimonials</h1>
+                <p>Hear from our satisfied clients about their experiences working with Elite Legal Solutions. We're proud of the relationships we've built and the results we've achieved.</p>
+            </div>
+        </section>
+
+        <!-- Testimonials Introduction -->
+        <section class="testimonials section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Our Clients Say</h2>
+                </div>
+                <div class="testimonials-intro">
+                    <p>Our clients' success is our success. We're honored to have helped so many individuals and businesses navigate complex legal challenges. Here's what some of our clients have to say about working with Elite Legal Solutions.</p>
+                </div>
+
+                <div class="testimonial-container">
+                    <div class="testimonial active">
+                        <p>"Elite Legal handled my corporate merger with exceptional professionalism. Their expertise saved us millions in potential liabilities and ensured a smooth transition. I couldn't be happier with their service. The attention to detail and strategic thinking they brought to our case was truly impressive."</p>
+                        <div class="client">
+                            <div class="client-img">
+                                <img src="assets/c-1.jpeg" alt="John Smith">
+                            </div>
+                            <div class="client-info">
+                                <h4>John Smith</h4>
+                                <p>CEO, Tech Innovations Inc.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <p>"When I faced a complex divorce case, Elite Legal provided compassionate yet aggressive representation. They navigated the legal system with precision and secured the best possible outcome for my family. The emotional support they provided during this difficult time was invaluable."</p>
+                        <div class="client">
+                            <div class="client-img">
+                                <img src="assets/c-2.jpg" alt="Sarah Johnson">
+                            </div>
+                            <div class="client-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>Business Owner</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <p>"I was facing serious criminal charges and felt completely overwhelmed. The team at Elite Legal explained every step of the process, fought tirelessly for me, and ultimately got my charges dismissed. I'm forever grateful for their expertise and dedication to my case."</p>
+                        <div class="client">
+                            <div class="client-img">
+                                <img src="assets/c-3.jpg" alt="Michael Rodriguez">
+                            </div>
+                            <div class="client-info">
+                                <h4>Michael Rodriguez</h4>
+                                <p>Engineer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <p>"As a small business owner, I needed help with contract negotiations and employment law issues. Elite Legal provided practical, cost-effective solutions that protected my business interests. Their responsiveness and clear communication made the process much easier than I expected."</p>
+                        <div class="client">
+                            <div class="client-img">
+                                <img src="assets/c-4.jpeg" alt="Emily Chen">
+                            </div>
+                            <div class="client-info">
+                                <h4>Emily Chen</h4>
+                                <p>Owner, Green Leaf Café</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <p>"The estate planning process can be overwhelming, but Elite Legal made it straightforward and stress-free. They took the time to understand my family's needs and created a comprehensive plan that gives me peace of mind about my family's future."</p>
+                        <div class="client">
+                            <div class="client-img">
+                                <img src="assets/c-5.jpeg" alt="David Wilson">
+                            </div>
+                            <div class="client-info">
+                                <h4>David Wilson</h4>
+                                <p>Retired Professor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <p>"I was injured in a car accident and didn't know where to turn. Elite Legal's personal injury team handled everything from dealing with insurance companies to negotiating my settlement. They secured compensation that covered all my medical expenses and more."</p>
+                        <div class="client">
+                            <div class="client-img">
+                                <img src="assets/c-6.jpeg" alt="Lisa Martinez">
+                            </div>
+                            <div class="client-info">
+                                <h4>Lisa Martinez</h4>
+                                <p>Teacher</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-nav">
+                        <div class="testimonial-dot active" data-index="0"></div>
+                        <div class="testimonial-dot" data-index="1"></div>
+                        <div class="testimonial-dot" data-index="2"></div>
+                        <div class="testimonial-dot" data-index="3"></div>
+                        <div class="testimonial-dot" data-index="4"></div>
+                        <div class="testimonial-dot" data-index="5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Studies -->
+        <section class="case-studies section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Case Studies</h2>
+                </div>
+
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <div class="category">Corporate Law</div>
+                        <h3>Tech Merger Success</h3>
+                        <p>Represented a mid-sized tech company in a $50 million merger with a larger competitor. Our team negotiated favorable terms, identified and mitigated potential liabilities, and ensured a smooth transition.</p>
+                        <p class="case-study-result">Result: Successful merger completed in 6 months with all client objectives achieved.</p>
+                    </div>
+                    <div class="case-study-img">
+                        <img src="assets/tech.jpeg" alt="Tech Merger">
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <div class="case-study-img">
+                        <img src="assets/white.jpeg" alt="White Collar Defense">
+                    </div>
+                    <div class="case-study-content">
+                        <div class="category">Criminal Defense</div>
+                        <h3>White Collar Defense</h3>
+                        <p>Defended a corporate executive accused of fraud in a high-profile case. Our team conducted an extensive investigation, uncovered critical evidence, and developed a strong defense strategy.</p>
+                        <p class="case-study-result">Result: All charges dismissed before trial.</p>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <div class="category">Family Law</div>
+                        <h3>Complex Divorce Settlement</h3>
+                        <p>Represented a high-net-worth individual in a contentious divorce involving multiple properties and business interests. Our team negotiated a fair settlement that protected our client's financial interests.</p>
+                        <p class="case-study-result">Result: Favorable settlement achieved without lengthy court battles.</p>
+                    </div>
+                    <div class="case-study-img">
+                        <img src="assets/divorce.jpeg" alt="Divorce Settlement">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Testimonials -->
+        <section class="video-testimonials section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Video Testimonials</h2>
+                </div>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc015e48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Corporate Client">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h4>Corporate Client Success Story</h4>
+                            <p>Hear from one of our corporate clients about how we helped them navigate a complex merger.</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc015e48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Family Law Client">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h4>Family Law Client Experience</h4>
+                            <p>A client shares her experience with our family law team during a difficult divorce.</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc015e48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Criminal Defense Case">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h4>Criminal Defense Case</h4>
+                            <p>A client discusses how our criminal defense team helped him when he was facing serious charges.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Experience the Elite Legal Difference</h2>
+                <p>Join the many satisfied clients who have trusted Elite Legal Solutions with their legal needs. Contact us today to discuss how we can help you.</p>
+                <a href="contact.html" class="btn">Schedule Consultation</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Elite Legal</h3>
+                    <p>Providing expert legal counsel with integrity and professionalism since 2002. We are committed to achieving the best possible outcomes for our clients.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="testimonials.html">Testimonials</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Corporate Law</a></li>
+                        <li><a href="#">Family Law</a></li>
+                        <li><a href="#">Criminal Defense</a></li>
+                        <li><a href="#">Real Estate Law</a></li>
+                        <li><a href="#">Estate Planning</a></li>
+                        <li><a href="#">Personal Injury</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Legal Avenue, Suite 500, New York, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@elitelegal.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Elite Legal Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ?
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Testimonial slider
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        const testimonials = document.querySelectorAll('.testimonial');
+
+        // Initialize first testimonial as active
+        testimonials[0].classList.add('active');
+        testimonialDots[0].classList.add('active');
+
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                // Remove active class from all dots and testimonials
+                testimonialDots.forEach(d => d.classList.remove('active'));
+                testimonials.forEach(t => t.classList.remove('active'));
+
+                // Add active class to clicked dot and corresponding testimonial
+                dot.classList.add('active');
+                testimonials[index].classList.add('active');
+            });
+        });
+
+        // Auto-rotate testimonials
+        let currentTestimonial = 0;
+        const totalTestimonials = testimonials.length;
+
+        function showNextTestimonial() {
+            testimonialDots.forEach(d => d.classList.remove('active'));
+            testimonials.forEach(t => t.classList.remove('active'));
+
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            testimonialDots[currentTestimonial].classList.add('active');
+            testimonials[currentTestimonial].classList.add('active');
+        }
+
+        setInterval(showNextTestimonial, 5000);
+    </script>
+</body>
+</html>
